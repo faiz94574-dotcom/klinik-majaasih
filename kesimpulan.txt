@@ -1,0 +1,20 @@
+KESIMPULAN PENGEMBANGAN SISTEM ANTREAN KLINIK MAJA ASIH
+
+1. Materi yang Dirancang & Diimplementasikan:
+   - Struktur Data: Implementasi Queue (Antrean) dengan logika Priority Queue (pasien "Darurat" mendapat prioritas di atas "Reguler").
+   - Pengembangan Web: Penggunaan Flask Framework (Python) untuk backend logic dan Jinja2 untuk dynamic templating.
+   - UI/UX Modern: Desain responsif menggunakan Bootstrap 5, font Poppins, dan palet warna modern (Soft Purple).
+   - Data Persistence: Penyimpanan data berbasis JSON (klinik_data.json) untuk menjaga status antrean tetap konsisten.
+   - Integrasi Fitur: Notifikasi suara (Web Audio API), Ekspor Data (CSV/Excel), dan jam real-time.
+
+2. Korelasi Materi dengan Web:
+   - Program ini membuktikan bagaimana algoritma pengurutan data dapat diaplikasikan langsung dalam solusi digital yang fungsional.
+   - Menghubungkan logika pemrograman prosedural/OOP di Python (logic.py) dengan antarmuka web interaktif (index.html).
+
+3. Evaluasi & Kekurangan Program:
+   - Penyimpanan Data: Masih menggunakan file JSON lokal, yang bisa mengalami konflik jika diakses banyak user secara bersamaan. Disarankan migrasi ke SQL (SQLite/PostgreSQL).
+   - Real-time Update: Belum ada fitur WebSocket, sehingga status antrean di layar pasien tidak terupdate secara otomatis tanpa refresh atau aksi panggil.
+   - Keamanan: Belum memiliki sistem login (Authentication) untuk membedakan akses admin dan pasien umum.
+   - Skalabilitas: Fitur statistik masih sangat mendasar, perlu penambahan grafik tren kunjungan pasien.
+
+Dibuat untuk tugas besar pengembangan sistem klinik.

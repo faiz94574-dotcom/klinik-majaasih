@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Cari Pasien</title></head>
+<body>
+    <h1>Cari Pasien</h1>
+    <a href="/">Kembali</a>
+    <form method="GET" action="/cari">
+        <input type="text" name="keyword" value="{{ keyword }}" placeholder="Nama atau ID...">
+        <button type="submit">Cari</button>
+    </form>
+    <table border="1">
+        <tr><th>Posisi</th><th>ID</th><th>Nama</th><th>Kategori</th></tr>
+        {% for pos, p in hasil %}
+        <tr>
+            <td>{{ pos }}</td>
+            <td>{{ p.id_antrean }}</td>
+            <td>{{ p.nama }}</td>
+            <td>{{ p.kategori }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Maja Asih Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { 
+            --bg: #f4f7f6; 
+            --card-bg: #ffffff; 
+            --text: #2d3436; 
+            --accent: #6c5ce7; 
+            --accent-hover: #5b4bc4;
+        }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 50px 20px; }
+        .main-card { 
+            background: var(--card-bg); 
+            border-radius: 25px; 
+            padding: 2.5rem; 
+            width: 100%; 
+            max-width: 1000px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+            margin: auto;
+            border-top: 8px solid var(--accent);
+        }
+        .stats-box { background: #f8f9fa; border-radius: 20px; padding: 1.5rem; margin-bottom: 2rem; border: 1px solid #eee; }
+        .stats-item { text-align: center; }
+        .stats-value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+        h2 { font-weight: 700; color: var(--accent); }
+        .nav-tabs { border: none; margin-bottom: 2rem; }
+        .nav-link { color: #b2bec3; font-weight: 600; padding: 10px 25px; border-radius: 50px; border: 2px solid transparent !important; }
+        .nav-link.active { background: #fff !important; color: var(--accent) !important; border-color: var(--accent) !important; }
+        .table thead { background: #f8f9fa; color: #636e72; border-radius: 15px; }
+        .table tbody tr:hover { background: #fdfdfd; }
+        .form-control, .form-select { border: 2px solid #eee !important; border-radius: 15px; padding: 12px; }
+        .btn { border-radius: 50px; padding: 10px 20px; font-weight: 600; }
+        .btn-primary { background: var(--accent); border: none; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .badge { border-radius: 50px; padding: 6px 14px; }
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 1050; }
+    </style>
+</head>
+<body>
+    <div class="toast-container" id="toastBox"></div>
+    <div class="main-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Klinik Maja Asih</h2>
+            <div class="d-flex gap-2">
+                <a href="/export/csv" class="btn btn-sm btn-outline-secondary">CSV</a>
+                <a href="/export/excel" class="btn btn-sm btn-outline-secondary">Excel</a>
+                <div id="clock" class="text-muted fw-bold">--:--:--</div>
+            </div>
+        </div>
+
+        <div class="row stats-box mb-4">
+            <div class="col-4 stats-item">
+                <div class="stats-value">{{ antrean|length }}</div>
+                <div class="text-muted small">Antrean Aktif</div>
+            </div>
+            <div class="col-4 stats-item">
+                <div class="stats-value">{{ riwayat|length }}</div>
+                <div class="text-muted small">Terlayani</div>
+            </div>
+            <div class="col-4 stats-item">
+                <div class="stats-value">{{ (antrean|length) * 15 }} <small>min</small></div>
+                <div class="text-muted small">Total Tunggu</div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" id="mainTab">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#antrean">Antrean</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tambah">Tambah</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#riwayat">Riwayat</button></li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="antrean">
+                <div class="table-responsive">
+                    <table class="table table-borderless">
+                        <thead><tr><th>No</th><th>ID</th><th>Nama</th><th>Kategori</th><th>Estimasi</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                            {% for p in antrean %}
+                            <tr>
+                                <td>{{ p.no }}</td>
+                                <td><span class="badge bg-secondary">{{ p.id }}</span></td>
+                                <td class="fw-bold">{{ p.nama }}</td>
+                                <td><span class="badge {{ 'bg-danger' if p.kategori == 'Darurat' else 'bg-warning text-dark' }}">{{ p.kategori }}</span></td>
+                                <td>{{ p.estimasi }} menit</td>
+                                <td>{% if loop.first %}<button onclick="panggilPasien()" class="btn btn-sm btn-success">Panggil</button>{% else %}<span class="text-secondary small">Menunggu</span>{% endif %}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="6" class="text-center text-muted py-4">Antrean kosong.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tambah">
+                <form action="/tambah" method="POST" onsubmit="showToast('Pasien berhasil ditambahkan!')">
+                    <input type="text" name="nama" class="form-control mb-3" placeholder="Nama Lengkap" required>
+                    <select name="kategori" class="form-select mb-3"><option value="Reguler">Reguler</option><option value="Darurat">Darurat</option></select>
+                    <button type="submit" class="btn btn-primary w-100">Daftarkan Pasien</button>
+                </form>
+            </div>
+            <div class="tab-pane fade" id="riwayat">
+                <div class="d-flex justify-content-end mb-2">
+                    <a href="/riwayat/hapus" class="btn btn-sm btn-outline-danger">Hapus Semua Riwayat</a>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for r in riwayat %}
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span><strong>{{ r.nama }}</strong> <small class="text-muted">({{ r.kategori }})</small></span>
+                        <span class="text-secondary">{{ r.waktu_selesai }}</span>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-4">Belum ada riwayat pasien.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setInterval(() => document.getElementById('clock').innerText = new Date().toLocaleTimeString(), 1000);
+        
+        function panggilPasien() {
+            const audio = new Audio('https://actions.google.com/sounds/v1/notifications/beep_short.ogg');
+            audio.play();
+            
+            setTimeout(() => {
+                window.location.href = '/panggil';
+            }, 1000);
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast show bg-primary text-white border-0 p-3 mb-2';
+            toast.style.borderRadius = '15px';
+            toast.innerText = message;
+            document.getElementById('toastBox').appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

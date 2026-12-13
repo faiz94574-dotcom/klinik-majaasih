@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Riwayat Pasien</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <h1 class="mb-4">Riwayat Pasien</h1>
+    <a href="/" class="btn btn-primary mb-3">Kembali</a>
+    <ul class="list-group">
+        {% for r in riwayat %}
+        <li class="list-group-item">
+            <strong>{{ r.waktu_selesai }}</strong> - {{ r.id_antrean }} - {{ r.nama }} (<em>{{ r.kategori }}</em>)
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
