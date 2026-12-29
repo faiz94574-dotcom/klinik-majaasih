@@ -25,7 +25,9 @@ def main():
         pilihan = input("Pilih menu (1-6): ")
         
         if pilihan == '1':
-            nama = input("Nama Pasien: ")
+            nama = input("Nama Pasien: ").strip()
+            while not nama:
+                nama = input("Nama tidak boleh kosong: ").strip()
             print("Kategori:")
             print("1. Reguler")
             print("2. Darurat")
