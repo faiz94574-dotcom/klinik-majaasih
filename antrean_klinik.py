@@ -11,7 +11,7 @@ def main():
     
     while True:
         clear_screen()
-        print("=== SISTEM ANTREAN KLINIK SEHAT (CLI) ===")
+        print("=== SISTEM ANTREAN KLINIK MAJA ASIH (CLI) ===")
         print(f"Total Antrean: {len(sistem.antrean)} pasien")
         print("-" * 35)
         print("1. Tambah Pasien")
